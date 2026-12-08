@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATHAR PLAY | تحدي أثر السريع</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0918;
+      --card: #161229;
+      --purple: #7c3aed;
+      --teal: #00cccc;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ok: #10b981;
+      --bad: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #280d54 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .game-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+    .brand {
+      background: rgba(0, 204, 204, 0.14);
+      color: var(--teal);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .score {
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(124, 58, 237, 0.5);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--teal));
+      transition: width 0.3s ease;
+    }
+    .question {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .options { display: grid; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--ok);
+      color: #a7f3d0;
+    }
+    .opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--bad);
+      color: #fecaca;
+    }
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .wa-link {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .result-box { text-align: center; padding: 10px 0; }
+    .result-score {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 10px 0;
+    }
+    .action-btn {
+      margin-top: 14px;
+      background: linear-gradient(90deg, var(--purple), var(--teal));
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-box">
+    <div class="top-bar">
+      <span class="brand">ATHAR PLAY 🎮</span>
+      <span class="score" id="scoreBadge">النقاط: 0</span>
+    </div>
+
+    <div id="quizArea">
+      <h1>تحدي أثر السريع</h1>
+      <p class="sub">اختبر سرعتك في عالم الويب، التصميم، والذكاء الاصطناعي</p>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="question" id="questionText"></div>
+      <div class="options" id="optionsBox"></div>
+    </div>
+
+    <div class="footer-note">
+      <span>عينة من ATHER Coding</span>
+      <a class="wa-link" href="https://wa.me/201106257996?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ATHAR%D8%8C%20%D8%A3%D8%B9%D8%AC%D8%A8%D8%AA%D9%86%D9%8A%20%D8%B9%D9%8A%D9%86%D8%A9%20ATHAR%20PLAY%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84" target="_blank">
+        اطلب لعبة مشابهة: 01106257996
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "ما اللغة المسؤولة عن تنسيق الألوان والخطوط وتجاوب الصفحة مع الموبايل؟",
+        opts: ["CSS", "SQL", "FTP"],
+        ans: 0
+      },
+      {
+        q: "أيهما يمثل استخداماً عملياً للذكاء الاصطناعي في خدمة العملاء؟",
+        opts: ["بوت رد تلقائي فوري", "تغيير لون الفأرة يدوياً", "حذف ملفات المشروع"],
+        ans: 0
+      },
+      {
+        q: "ما فائدة منيو QR التفاعلي للمطاعم والكافيهات؟",
+        opts: ["تصفح سريع وإرسال الطلب مباشرة", "إيقاف تشغيل الإنترنت", "طباعة الكتب الدراسية"],
+        ans: 0
+      },
+      {
+        q: "عند تصميم بوستر إعلاني ناجح، ما العنصر الأهم لجذب الانتباه؟",
+        opts: ["عنوان واضح وتباين ألوان مريح", "نصوص طويلة جداً بدون فراغات", "إخفاء وسيلة التواصل"],
+        ans: 0
+      }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let locked = false;
+
+    function loadQuestion() {
+      locked = false;
+      const item = questions[idx];
+      document.getElementById("progressBar").style.width = `${(idx / questions.length) * 100}%`;
+      document.getElementById("questionText").innerText = `${idx + 1}. ${item.q}`;
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+
+      item.opts.forEach((text, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerText = text;
+        btn.onclick = () => checkAnswer(i, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(chosen, btn) {
+      if (locked) return;
+      locked = true;
+      const correctIdx = questions[idx].ans;
+      const allBtns = document.querySelectorAll(".opt-btn");
+
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correctIdx) b.classList.add("correct");
+      });
+
+      if (chosen === correctIdx) {
+        score += 25;
+        document.getElementById("scoreBadge").innerText = `النقاط: ${score}`;
+      } else {
+        btn.classList.add("wrong");
+      }
+
+      setTimeout(() => {
+        idx++;
+        if (idx < questions.length) {
+          loadQuestion();
+        } else {
+          showResult();
+        }
+      }, 850);
+    }
+
+    function showResult() {
+      document.getElementById("progressBar").style.width = "100%";
+      document.getElementById("quizArea").innerHTML = `
+        <div class="result-box">
+          <h1>أحسنتِ! انتهى التحدي 🎉</h1>
+          <div class="result-score">${score} / 100 نقطة</div>
+          <p class="sub">تقدر تبني لعبة تفاعلية أو أداة ويب مخصصة لمشروعك مع ATHAR</p>
+          <button class="action-btn" onclick="location.reload()">العب مرة أخرى 🔄</button>
+        </div>
+      `;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
